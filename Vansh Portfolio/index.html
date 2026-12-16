@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vansh Berwal — Machine Learning Portfolio | Future Sales Prediction</title>
+  <meta
+    name="description"
+    content="Portfolio of Vansh Berwal featuring an end-to-end Future Sales Prediction Machine Learning model built with Multiple Linear Regression (OLS)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Vansh Berwal Home">
+        <span class="brand-mark">VB</span>
+        <span class="brand-text">Vansh Berwal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#project">ML Project</a>
+        <a href="#visualizations">Model Diagnostics</a>
+        <a href="#forecast-lab">Forecast Lab</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+          <span class="theme-icon" aria-hidden="true">☀</span>
+        </button>
+        <a href="#forecast-lab" class="btn btn-sm btn-primary">Try Predictor</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            Machine Learning &amp; Predictive Analytics Portfolio
+          </div>
+          <h1>
+            Hi, I'm <span class="gradient-text">Vansh Berwal</span>.<br />
+            Turning historical signals into accurate future forecasts.
+          </h1>
+          <p class="hero-lead">
+            I design interpretable, mathematically grounded machine learning pipelines in Python.
+            Explore my flagship <strong>Future Sales Prediction Model</strong>—an end-to-end
+            Ordinary Least Squares (OLS) Multiple Linear Regression system with chronological
+            validation, residual diagnostics, and a live scenario simulator.
+          </p>
+          <div class="hero-cta">
+            <a href="#project" class="btn btn-primary">Explore Sales Model</a>
+            <a href="#forecast-lab" class="btn btn-secondary">Open Forecast Lab</a>
+          </div>
+          <div class="hero-tags">
+            <span>Python</span>
+            <span>NumPy &amp; Pandas</span>
+            <span>Linear Regression (OLS)</span>
+            <span>Time-Series Forecasting</span>
+            <span>Model Evaluation</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Featured Model Summary">
+          <div class="panel-header">
+            <div>
+              <span class="panel-kicker">FEATURED ML PIPELINE</span>
+              <h2>Future Sales Predictor</h2>
+            </div>
+            <span class="status-pill">OLS Verified</span>
+          </div>
+          <div class="kpi-grid" id="hero-kpis">
+            <div class="kpi-card">
+              <span class="kpi-label">Train R² Score</span>
+              <strong class="kpi-value" id="kpi-train-r2">0.9817</strong>
+              <span class="kpi-sub">48 historical months</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Test R² Score</span>
+              <strong class="kpi-value accent-sky" id="kpi-test-r2">0.8697</strong>
+              <span class="kpi-sub">12 out-of-time months</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Test MAE</span>
+              <strong class="kpi-value accent-emerald" id="kpi-test-mae">$4.60k</strong>
+              <span class="kpi-sub" id="kpi-test-mape">1.83% MAPE</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Forecast Horizon</span>
+              <strong class="kpi-value accent-amber" id="kpi-horizon">6 Months</strong>
+              <span class="kpi-sub">With 95% CI band</span>
+            </div>
+          </div>
+          <div class="equation-box">
+            <span class="eq-label">Fitted Linear Equation</span>
+            <code id="hero-equation">ŷ = 37.03 + 0.84·Month + 1.97·TV + 1.97·Digital + 1.75·Disc + 31.41·Season</code>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured ML Project Section -->
+    <section id="project" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">FEATURED CASE STUDY</span>
+          <h2>Future Sales Prediction Model with Linear Regression</h2>
+          <p>
+            Businesses need reliable revenue projections before committing quarterly TV, digital,
+            and promotional budgets. This model learns the linear relationship between multi-channel
+            marketing drivers, seasonality, and monthly revenue using Ordinary Least Squares.
+          </p>
+        </div>
+
+        <!-- Pipeline Steps -->
+        <div class="pipeline-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Dataset &amp; Features</h3>
+            <p>
+              60 monthly observations (<code>2022-01</code> to <code>2026-12</code>) tracking
+              <code>month_index</code>, <code>tv_ad_spend_k</code>, <code>digital_ad_spend_k</code>,
+              <code>discount_pct</code>, and cyclical <code>seasonality_index</code>.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Chronological Split</h3>
+            <p>
+              Strict 80/20 time-ordered holdout (first 48 months training, final 12 months
+              unseen test) to prevent future data leakage during validation.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>OLS Normal Equation</h3>
+            <p>
+              Closed-form solution via NumPy <code>linalg.lstsq</code> solving
+              <code>(XᵀX)⁻¹Xᵀy</code> for exact parameter estimates and residual standard error.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>6-Month Forecast</h3>
+            <p>
+              Full-dataset refit generates 6-month forward revenue forecasts
+              (<code>2027-01</code> – <code>2027-06</code>) bounded by 95% prediction intervals.
+            </p>
+          </article>
+        </div>
+
+        <!-- Metric & Parameter Summary -->
+        <div class="two-col-info">
+          <div class="card">
+            <div class="card-head">
+              <h3>Model Evaluation Metrics</h3>
+              <span class="badge">Holdout Validation</span>
+            </div>
+            <div class="metrics-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Train (48 mos)</th>
+                    <th>Test (12 mos)</th>
+                    <th>Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody id="metrics-table-body">
+                  <tr>
+                    <td>R² (Variance Explained)</td>
+                    <td class="mono">0.9817</td>
+                    <td class="mono">0.8697</td>
+                    <td>Strong generalization on unseen months</td>
+                  </tr>
+                  <tr>
+                    <td>RMSE ($k)</td>
+                    <td class="mono">$3.693k</td>
+                    <td class="mono">$5.655k</td>
+                    <td>Low root mean squared deviation</td>
+                  </tr>
+                  <tr>
+                    <td>MAE ($k)</td>
+                    <td class="mono">$2.991k</td>
+                    <td class="mono">$4.597k</td>
+                    <td>Average monthly error under $4.6k</td>
+                  </tr>
+                  <tr>
+                    <td>MAPE (%)</td>
+                    <td class="mono">1.54%</td>
+                    <td class="mono">1.83%</td>
+                    <td>Sub-2% relative forecast error</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Learned Regression Weights</h3>
+              <span class="badge">OLS Coefficients</span>
+            </div>
+            <div id="coef-bars" class="coef-bars"></div>
+            <p class="card-note">
+              Intercept <code id="coef-intercept">β₀ = 37.0269</code> ($k baseline). Residual standard
+              deviation <code id="coef-rse">σ = 4.0282</code> ($k) powers the 95% prediction band.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Visualizations -->
+    <section id="visualizations" class="section section-alt">
+      <div class="container">
+        <div class="section-head row-between">
+          <div>
+            <span class="section-kicker">MODEL DIAGNOSTICS</span>
+            <h2>Historical Fit, Parity &amp; 6-Month Future Forecast</h2>
+            <p>Hover over any data point to inspect monthly spend inputs, actual sales, and predicted revenue.</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="Chart range filter">
+            <button type="button" class="chip active" data-range="all">Full 66 Months</button>
+            <button type="button" class="chip" data-range="recent">Test + Forecast (18 Mos)</button>
+          </div>
+        </div>
+
+        <div class="charts-layout">
+          <div class="card chart-card chart-wide">
+            <div class="card-head">
+              <h3>Sales Revenue Timeline &amp; Future Forecast ($k)</h3>
+              <div class="legend">
+                <span><i class="dot dot-actual"></i> Actual Sales</span>
+                <span><i class="dot dot-pred"></i> Linear Regression Fit</span>
+                <span><i class="dot dot-forecast"></i> Future Forecast (95% CI)</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <svg id="timeline-chart" class="chart-svg" viewBox="0 0 920 360" role="img" aria-label="Historical and Future Sales Forecast Chart"></svg>
+              <div id="timeline-tooltip" class="chart-tooltip" hidden></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>Actual vs. Predicted Parity</h3>
+              <span class="badge">y = x Reference</span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="scatter-chart" class="chart-svg" viewBox="0 0 440 340" role="img" aria-label="Actual versus Predicted Sales Scatter Plot"></svg>
+              <div id="scatter-tooltip" class="chart-tooltip" hidden></div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="card-head">
+              <h3>6-Month Forecast Schedule</h3>
+              <span class="badge">2027 H1 Projection</span>
+            </div>
+            <div class="forecast-table-wrap">
+              <table class="data-table compact">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>TV / Digital</th>
+                    <th>Season</th>
+                    <th>Predicted</th>
+                    <th>95% Range</th>
+                  </tr>
+                </thead>
+                <tbody id="forecast-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Forecast Lab -->
+    <section id="forecast-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">INTERACTIVE SIMULATOR</span>
+          <h2>Live Future Sales Forecast Lab</h2>
+          <p>
+            Adjust marketing budgets, promotional discounts, and seasonal demand to run real-time
+            inference using the exact OLS weights trained by <code>ml_sales_prediction/train_model.py</code>.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="card lab-inputs">
+            <div class="card-head">
+              <h3>Scenario Parameters</h3>
+              <div class="preset-row">
+                <button type="button" class="chip preset-btn" data-preset="baseline">Q1 Baseline</button>
+                <button type="button" class="chip preset-btn" data-preset="holiday">Q4 Peak</button>
+                <button type="button" class="chip preset-btn" data-preset="digital">Digital Scale</button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-month">Forecast Month Index</label>
+                <output id="val-month" class="mono">61 (2027-01)</output>
+              </div>
+              <input id="input-month" type="range" min="61" max="72" step="1" value="61" />
+              <span class="slider-hint">Captures organic business growth over time</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-tv">TV Advertising Spend ($k)</label>
+                <output id="val-tv" class="mono">$32.0k</output>
+              </div>
+              <input id="input-tv" type="range" min="10" max="60" step="0.5" value="32" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-digital">Digital Marketing Spend ($k)</label>
+                <output id="val-digital" class="mono">$31.0k</output>
+              </div>
+              <input id="input-digital" type="range" min="10" max="60" step="0.5" value="31" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-discount">Promotional Discount (%)</label>
+                <output id="val-discount" class="mono">10.0%</output>
+              </div>
+              <input id="input-discount" type="range" min="2" max="25" step="0.5" value="10" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-top">
+                <label for="input-seasonality">Seasonality Index</label>
+                <output id="val-seasonality" class="mono">1.05</output>
+              </div>
+              <input id="input-seasonality" type="range" min="0.78" max="1.22" step="0.01" value="1.05" />
+              <span class="slider-hint">0.78 = off-peak spring, 1.22 = holiday surge</span>
+            </div>
+          </div>
+
+          <div class="card lab-output">
+            <div class="card-head">
+              <h3>Predicted Sales Output</h3>
+              <span class="status-pill">Live OLS Inference</span>
+            </div>
+
+            <div class="prediction-hero">
+              <span class="pred-label">Estimated Monthly Revenue</span>
+              <div class="pred-number" id="lab-prediction">$262.65k</div>
+              <div class="pred-interval">
+                95% Prediction Interval: <strong id="lab-interval">$254.76k – $270.55k</strong>
+              </div>
+            </div>
+
+            <div class="roi-strip">
+              <div class="roi-item">
+                <span>Total Ad Spend</span>
+                <strong id="lab-ad-spend">$63.0k</strong>
+              </div>
+              <div class="roi-item">
+                <span>Gross Revenue / Ad $</span>
+                <strong id="lab-roas">4.17×</strong>
+              </div>
+              <div class="roi-item">
+                <span>Est. CLI Match</span>
+                <code class="mini-cmd" id="lab-cli">predict.py --tv 32 --digital 31</code>
+              </div>
+            </div>
+
+            <div class="contrib-section">
+              <h4>Feature Contribution Breakdown</h4>
+              <div id="lab-breakdown" class="contrib-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Code & Reproducibility Explorer -->
+        <div class="card code-card">
+          <div class="card-head">
+            <div class="code-tabs" role="tablist" aria-label="Python implementation tabs">
+              <button type="button" class="tab-btn active" data-tab="train">train_model.py (OLS Core)</button>
+              <button type="button" class="tab-btn" data-tab="cli">predict.py (CLI Inference)</button>
+            </div>
+            <button type="button" id="copy-code-btn" class="btn btn-sm btn-secondary">Copy Snippet</button>
+          </div>
+          <pre class="code-block"><code id="code-display"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & About -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">CAPABILITIES &amp; APPROACH</span>
+          <h2>Technical Stack &amp; Modeling Philosophy</h2>
+          <p>
+            Focused on transparent baselines, disciplined train/test separation, and reproducible
+            software engineering practices.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card skill-card">
+            <h3>Machine Learning &amp; Statistics</h3>
+            <ul>
+              <li>Ordinary Least Squares &amp; Regularized Linear Models</li>
+              <li>Feature Engineering &amp; Seasonality Decomposition</li>
+              <li>Chronological Holdout Validation &amp; Error Diagnostics</li>
+              <li>Confidence Intervals &amp; Residual Analysis</li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <h3>Python &amp; Data Stack</h3>
+            <ul>
+              <li>Python 3, NumPy Vectorized Matrix Operations</li>
+              <li>Pandas Data Pipelines &amp; CSV/JSON Serialization</li>
+              <li>Unit Testing with <code>unittest</code> for ML Pipelines</li>
+              <li>CLI Tooling with <code>argparse</code></li>
+            </ul>
+          </article>
+          <article class="card skill-card">
+            <h3>Data Storytelling &amp; Web UI</h3>
+            <ul>
+              <li>Interactive SVG &amp; Canvas Statistical Charts</li>
+              <li>Scenario Simulators &amp; Decision-Support Dashboards</li>
+              <li>Responsive HTML5, CSS3 &amp; Modular JavaScript</li>
+              <li>Clean, Reproducible Project Documentation</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <span class="section-kicker">GET IN TOUCH</span>
+            <h2>Connect with Vansh Berwal</h2>
+            <p>
+              Open to machine learning internships, data analytics collaborations, and predictive
+              modeling projects. Reach out directly or customize the links below with your handles.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:vansh.berwal@example.com" class="contact-pill">
+                <span>Email</span>
+                <strong>vansh.berwal@example.com</strong>
+              </a>
+              <a href="https://github.com/vanshberwal" target="_blank" rel="noreferrer" class="contact-pill">
+                <span>GitHub</span>
+                <strong>github.com/vanshberwal</strong>
+              </a>
+              <a href="https://linkedin.com/in/vanshberwal" target="_blank" rel="noreferrer" class="contact-pill">
+                <span>LinkedIn</span>
+                <strong>linkedin.com/in/vanshberwal</strong>
+              </a>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form">
+            <label>
+              <span>Your Name</span>
+              <input type="text" id="contact-name" placeholder="Alex Morgan" required />
+            </label>
+            <label>
+              <span>Your Email</span>
+              <input type="email" id="contact-email" placeholder="alex@company.com" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea id="contact-msg" rows="3" placeholder="Let's discuss sales forecasting or ML collaborations..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Compose Email Draft</button>
+            <p id="contact-status" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year">2026</span> Vansh Berwal · Built with Python OLS Linear Regression &amp; Vanilla Web Tech</p>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="assets/model_data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
